@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Giveaway Hunter — Comment Generator</title>
+  <meta name="description" content="Auto-generate English giveaway entry comments in giveaway hunter style." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>Giveaway Hunter <span class="accent">Comment Generator</span></h1>
+    <p class="tagline">Auto-generate English entry comments that sound like a real giveaway hunter — hyped, friendly, and rule-aware.</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Customize</h2>
+
+      <div class="grid">
+        <label class="field">
+          <span>Brand / Sponsor handle</span>
+          <input id="brand" type="text" placeholder="@brandname" autocomplete="off" />
+        </label>
+
+        <label class="field">
+          <span>Prize</span>
+          <input id="prize" type="text" placeholder="iPhone 16 Pro / skincare bundle / cash" autocomplete="off" />
+        </label>
+
+        <label class="field">
+          <span>Your handle (optional)</span>
+          <input id="me" type="text" placeholder="@yourname" autocomplete="off" />
+        </label>
+
+        <label class="field">
+          <span>Friends to tag (comma-separated)</span>
+          <input id="tags" type="text" placeholder="@friend1, @friend2, @friend3" autocomplete="off" />
+        </label>
+
+        <label class="field">
+          <span>Tone</span>
+          <select id="tone">
+            <option value="hyped">Hyped</option>
+            <option value="chill">Chill</option>
+            <option value="heartfelt">Heartfelt</option>
+            <option value="funny">Funny</option>
+            <option value="mix" selected>Surprise mix</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>How many comments?</span>
+          <input id="count" type="number" min="1" max="20" value="5" />
+        </label>
+      </div>
+
+      <div class="toggles">
+        <label class="check">
+          <input id="useEmoji" type="checkbox" checked />
+          <span>Include emojis</span>
+        </label>
+        <label class="check">
+          <input id="useHashtag" type="checkbox" checked />
+          <span>Include hashtags</span>
+        </label>
+        <label class="check">
+          <input id="includeRules" type="checkbox" checked />
+          <span>Mention "followed all the rules"</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="generate" class="btn primary">Generate</button>
+        <button id="copyAll" class="btn ghost">Copy all</button>
+        <button id="clear" class="btn ghost">Clear</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Results</h2>
+        <span id="count-info" class="muted"></span>
+      </div>
+      <ul id="results" class="results" aria-live="polite"></ul>
+      <p id="empty" class="muted">Fill the fields and hit <strong>Generate</strong>. You can leave them empty too — placeholders will be used.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Built for giveaway hunters. Always follow each giveaway's actual rules — that's how you get verified as a winner.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
